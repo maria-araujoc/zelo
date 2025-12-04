@@ -1,0 +1,65 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Lista de Familiares</h1>
+
+  <!-- Barra de pesquisa -->
+  <div class="search">
+    <form action="/familiar/lst" method="post">
+      <input type="text" name="filtro" placeholder="Buscar familiar pelo nome...">
+      <button type="submit" class="btn search">Pesquisar</button>
+    </form>
+  </div>
+
+  <!-- Botão adicionar -->
+  <div style="margin-bottom: 20px; text-align: right;">
+    <a href="/familiar/add" class="btn add">+ Adicionar Familiar</a>
+  </div>
+
+  <!-- Tabela -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nome</th>
+          <th>Parentesco</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Endereço</th>
+          <th style="text-align: center;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Familiares.length === 0) { %>
+          <tr>
+            <td colspan="7" style="text-align: center; color: #777;">Nenhum familiar encontrado.</td>
+          </tr>
+        <% } else { %>
+          <% for (const { id, nome, parentesco, telefone, email, endereco, foto } of Familiares) { %>
+            <tr>
+              <td>
+                <% if (foto) { %>
+                  <img src="/uploads/<%= foto %>" alt="<%= nome %>" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <% } else { %>
+                  <span style="color: #999;">Sem foto</span>
+                <% } %>
+              </td>
+              <td><%= nome %></td>
+              <td><%= parentesco %></td>
+              <td><%= telefone %></td>
+              <td><%= email || '-' %></td>
+              <td><%= endereco %></td>
+              <td style="text-align: center;">
+                <a href="/familiar/edt/<%= id %>" class="btn edit">Editar</a>
+                <a href="/familiar/del/<%= id %>" class="btn delete" onclick="return confirm('Deseja realmente excluir este familiar?');">Excluir</a>
+              </td>
+            </tr>
+          <% } %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../rodape.ejs') %>

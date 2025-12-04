@@ -1,0 +1,47 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Editar Familiar</h1>
+
+  <div class="actions-top">
+    <a href="/familiar/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="<%= Familiar.id %>">
+
+    <label>Foto do Familiar:</label>
+    <input type="file" name="foto" accept="image/*">
+    <% if (Familiar.foto) { %>
+      <p><small>Foto atual: <%= Familiar.foto %></small></p>
+    <% } %>
+
+    <label>Nome:</label>
+    <input type="text" name="nome" value="<%= Familiar.nome %>" required>
+
+    <label>Parentesco:</label>
+    <select name="parentesco" required>
+      <option value="" disabled>Selecione o grau de parentesco</option>
+      <option value="Mãe" <%= Familiar.parentesco === 'Mãe' ? 'selected' : '' %>>Mãe</option>
+      <option value="Pai" <%= Familiar.parentesco === 'Pai' ? 'selected' : '' %>>Pai</option>
+      <option value="Filho(a)" <%= Familiar.parentesco === 'Filho(a)' ? 'selected' : '' %>>Filho(a)</option>
+      <option value="Irmão(ã)" <%= Familiar.parentesco === 'Irmão(ã)' ? 'selected' : '' %>>Irmão(ã)</option>
+      <option value="Tio(a)" <%= Familiar.parentesco === 'Tio(a)' ? 'selected' : '' %>>Tio(a)</option>
+      <option value="Avô(ó)" <%= Familiar.parentesco === 'Avô(ó)' ? 'selected' : '' %>>Avô(ó)</option>
+      <option value="Outro" <%= Familiar.parentesco === 'Outro' ? 'selected' : '' %>>Outro</option>
+    </select>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" value="<%= Familiar.telefone %>" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="<%= Familiar.email %>">
+
+    <label>Endereço:</label>
+    <input type="text" name="endereco" value="<%= Familiar.endereco %>" required>
+
+    <button type="submit" class="btn edit">Salvar Alterações</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>

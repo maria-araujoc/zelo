@@ -1,0 +1,43 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Editar Enfermeiro</h1>
+
+  <div style="text-align: right; margin-bottom: 15px;">
+    <a href="/enfermeiro/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="<%= Enfermeiro.id %>">
+
+    <label>Foto do Enfermeiro:</label>
+    <input type="file" name="foto" accept="image/*">
+    <% if (Enfermeiro.foto) { %>
+      <p><small>Foto atual: <%= Enfermeiro.foto %></small></p>
+    <% } %>
+
+    <label>Nome:</label>
+    <input type="text" name="nome" value="<%= Enfermeiro.nome %>" required>
+
+    <label>COREN:</label>
+    <input type="text" name="coren" value="<%= Enfermeiro.coren %>" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" value="<%= Enfermeiro.telefone %>" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="<%= Enfermeiro.email %>" required>
+
+    <label>Turno:</label>
+    <select name="turno" required>
+      <option value="">Selecione um turno</option>
+      <option value="Manhã" <%= Enfermeiro.turno === 'Manhã' ? 'selected' : '' %>>Manhã</option>
+      <option value="Tarde" <%= Enfermeiro.turno === 'Tarde' ? 'selected' : '' %>>Tarde</option>
+      <option value="Noite" <%= Enfermeiro.turno === 'Noite' ? 'selected' : '' %>>Noite</option>
+    </select>
+
+    <button type="submit" class="btn add">Salvar Alterações</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>

@@ -1,0 +1,69 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container card-form">
+  <h1>Editar Paciente</h1>
+
+  <!-- Botão voltar -->
+  <div style="text-align: right; margin-bottom: 15px;">
+    <a href="/paciente/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <!-- Formulário -->
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="<%= Paciente.id %>">
+
+    <label>Foto do Paciente:</label>
+    <input type="file" name="foto" accept="image/*">
+    <% if (Paciente.foto) { %>
+      <p><small>Foto atual: <%= Paciente.foto %></small></p>
+    <% } %>
+
+    <label>Nome:</label>
+    <input type="text" name="nome" value="<%= Paciente.nome %>" required>
+
+    <label>Data de Nascimento:</label>
+    <input 
+      type="date" 
+      name="dataNascimento"
+      value="<%= Paciente.dataNascimento ? Paciente.dataNascimento.toISOString().split('T')[0] : '' %>"
+      required
+    >
+
+    <label>CPF:</label>
+    <input type="text" name="cpf" value="<%= Paciente.cpf %>" required>
+
+    <label>Endereço:</label>
+    <input type="text" name="endereco" value="<%= Paciente.endereco %>" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" value="<%= Paciente.telefone %>" required>
+
+    <label>Diagnóstico:</label>
+    <input type="text" name="diagnostico" value="<%= Paciente.diagnostico %>">
+
+    <label>Enfermeiro Responsável (ID - opcional):</label>
+    <input 
+      type="text" 
+      name="enfermeiroResponsavelId"
+      value="<%= Paciente.enfermeiroResponsavelId ? Paciente.enfermeiroResponsavelId._id || Paciente.enfermeiroResponsavelId : '' %>"
+    >
+
+    <label>Familiar (ID - opcional):</label>
+    <input 
+      type="text" 
+      name="familiarId"
+      value="<%= Paciente.familiarId ? Paciente.familiarId._id || Paciente.familiarId : '' %>"
+    >
+
+    <label>Técnicos (IDs separados por vírgula - opcional):</label>
+    <input 
+      type="text" 
+      name="tecnicos"
+      value="<%= Paciente.tecnicos && Paciente.tecnicos.length ? Paciente.tecnicos.map(t => t._id || t).join(', ') : '' %>"
+    >
+
+    <button type="submit" class="btn add">Salvar Alterações</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>

@@ -1,0 +1,40 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Adicionar Técnico em Enfermagem</h1>
+
+  <!-- Botão voltar -->
+  <div style="text-align: right; margin-bottom: 15px;">
+    <a href="/tecnico/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <!-- Formulário -->
+  <form method="post" enctype="multipart/form-data">
+    <label>Foto do Técnico:</label>
+    <input type="file" name="foto" accept="image/*">
+
+    <label>Nome:</label>
+    <input type="text" name="nome" placeholder="Digite o nome completo" required>
+
+    <label>COREN:</label>
+    <input type="text" name="coren" placeholder="Número do COREN" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" placeholder="(00) 00000-0000" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="exemplo@email.com">
+
+    <label>Turno:</label>
+    <select name="turno" required>
+      <option value="">Selecione o turno</option>
+      <option value="Manhã">Manhã</option>
+      <option value="Tarde">Tarde</option>
+      <option value="Noite">Noite</option>
+    </select>
+
+    <button type="submit" class="btn add">Cadastrar Técnico</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>

@@ -1,0 +1,75 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container card-lista">
+  <h1>Lista de Pacientes</h1>
+
+  <!-- Barra de pesquisa -->
+  <div class="search-bar">
+    <form action="/paciente/lst" method="post" class="form-busca">
+      <input type="text" name="filtro" placeholder="Buscar paciente pelo nome...">
+      <button type="submit" class="btn">Pesquisar</button>
+    </form>
+  </div>
+
+  <!-- Botão adicionar -->
+  <div style="margin-bottom: 20px; text-align: right;">
+    <a href="/paciente/add" class="btn add">+ Adicionar Paciente</a>
+  </div>
+
+  <!-- Tabela de pacientes -->
+  <div class="table-wrapper">
+    <table class="tabela-lista">
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Telefone</th>
+          <th>Diagnóstico</th>
+          <th>Enfermeiro Responsável</th>
+          <th>Familiar</th>
+          <th>Técnicos</th>
+          <th class="acoes">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Pacientes.length === 0) { %>
+          <tr>
+            <td colspan="9" style="text-align: center; color: #777;">Nenhum paciente encontrado.</td>
+          </tr>
+        <% } else { %>
+          <% for (const p of Pacientes) { %>
+            <tr>
+              <td>
+                <% if (p.foto) { %>
+                  <img src="/uploads/<%= p.foto %>" alt="<%= p.nome %>" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <% } else { %>
+                  <span style="color: #999;">Sem foto</span>
+                <% } %>
+              </td>
+              <td><%= p.nome %></td>
+              <td><%= p.cpf %></td>
+              <td><%= p.telefone %></td>
+              <td><%= p.diagnostico || '-' %></td>
+              <td><%= p.enfermeiroResponsavelId ? p.enfermeiroResponsavelId.nome : '-' %></td>
+              <td><%= p.familiarId ? p.familiarId.nome : '-' %></td>
+              <td>
+                <% if (p.tecnicos && p.tecnicos.length > 0) { %>
+                  <%= p.tecnicos.map(t => t.nome || t).join(', ') %>
+                <% } else { %>
+                  -
+                <% } %>
+              </td>
+              <td class="acoes">
+                <a href="/paciente/edt/<%= p.id %>" class="btn acao editar">Editar</a>
+                <a href="/paciente/del/<%= p.id %>" class="btn acao excluir" onclick="return confirm('Deseja realmente excluir este paciente?');">Excluir</a>
+              </td>
+            </tr>
+          <% } %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../rodape.ejs') %>

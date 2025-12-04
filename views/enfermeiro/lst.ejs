@@ -1,0 +1,65 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Lista de Enfermeiros</h1>
+
+  <!-- Barra de pesquisa -->
+  <div class="search">
+    <form action="/enfermeiro/lst" method="post">
+      <input type="text" name="filtro" placeholder="Buscar enfermeiro pelo nome...">
+      <button type="submit" class="btn search">Pesquisar</button>
+    </form>
+  </div>
+
+  <!-- Botão adicionar -->
+  <div style="margin-bottom: 20px; text-align: right;">
+    <a href="/enfermeiro/add" class="btn add">+ Adicionar Enfermeiro</a>
+  </div>
+
+  <!-- Tabela -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nome</th>
+          <th>COREN</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Turno</th>
+          <th style="text-align: center;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Enfermeiros.length === 0) { %>
+          <tr>
+            <td colspan="7" style="text-align: center; color: #777;">Nenhum enfermeiro encontrado.</td>
+          </tr>
+        <% } else { %>
+          <% for (const e of Enfermeiros) { %>
+            <tr>
+              <td>
+                <% if (e.foto) { %>
+                  <img src="/uploads/<%= e.foto %>" alt="<%= e.nome %>" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <% } else { %>
+                  <span style="color: #999;">Sem foto</span>
+                <% } %>
+              </td>
+              <td><%= e.nome %></td>
+              <td><%= e.coren %></td>
+              <td><%= e.telefone %></td>
+              <td><%= e.email %></td>
+              <td><%= e.turno %></td>
+              <td style="text-align: center;">
+                <a href="/enfermeiro/edt/<%= e.id %>" class="btn edit">Editar</a>
+                <a href="/enfermeiro/del/<%= e.id %>" class="btn delete" onclick="return confirm('Deseja realmente excluir este enfermeiro?');">Excluir</a>
+              </td>
+            </tr>
+          <% } %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../rodape.ejs') %>

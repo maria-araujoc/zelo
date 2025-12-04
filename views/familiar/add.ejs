@@ -1,0 +1,48 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Adicionar Familiar Responsável</h1>
+
+  <div style="text-align: right; margin-bottom: 15px;">
+    <a href="/familiar/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; margin-bottom: 10px; font-weight: bold;">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form method="post" enctype="multipart/form-data">
+    <label>Foto do Familiar:</label>
+    <input type="file" name="foto" accept="image/*">
+
+    <label>Nome:</label>
+    <input type="text" name="nome" placeholder="Digite o nome completo" required value="<%= typeof nome !== 'undefined' ? nome : '' %>">
+
+    <label>Parentesco:</label>
+    <select name="parentesco" required>
+      <option value="" disabled <%= !parentesco ? 'selected' : '' %>>Selecione o grau de parentesco</option>
+      <option value="Mãe" <%= parentesco === 'Mãe' ? 'selected' : '' %>>Mãe</option>
+      <option value="Pai" <%= parentesco === 'Pai' ? 'selected' : '' %>>Pai</option>
+      <option value="Filho(a)" <%= parentesco === 'Filho(a)' ? 'selected' : '' %>>Filho(a)</option>
+      <option value="Irmão(ã)" <%= parentesco === 'Irmão(ã)' ? 'selected' : '' %>>Irmão(ã)</option>
+      <option value="Tio(a)" <%= parentesco === 'Tio(a)' ? 'selected' : '' %>>Tio(a)</option>
+      <option value="Avô(ó)" <%= parentesco === 'Avô(ó)' ? 'selected' : '' %>>Avô(ó)</option>
+      <option value="Outro" <%= parentesco === 'Outro' ? 'selected' : '' %>>Outro</option>
+    </select>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" placeholder="(00) 00000-0000" required value="<%= typeof telefone !== 'undefined' ? telefone : '' %>">
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="exemplo@email.com" value="<%= typeof email !== 'undefined' ? email : '' %>">
+
+    <label>Endereço:</label>
+    <input type="text" name="endereco" placeholder="Rua, número, bairro, cidade" required value="<%= typeof endereco !== 'undefined' ? endereco : '' %>">
+
+    <button type="submit" class="btn add">Cadastrar</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>

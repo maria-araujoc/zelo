@@ -1,0 +1,40 @@
+<%- include('../cabecalho.ejs') %>
+
+<div class="container">
+  <h1>Adicionar Enfermeiro</h1>
+
+  <!-- Botão de voltar -->
+  <div style="text-align: right; margin-bottom: 20px;">
+    <a href="/enfermeiro/lst" class="btn cancelar">Voltar à Lista</a>
+  </div>
+
+  <!-- Formulário -->
+  <form method="post" enctype="multipart/form-data">
+    <label>Foto do Enfermeiro:</label>
+    <input type="file" name="foto" accept="image/*">
+
+    <label>Nome:</label>
+    <input type="text" name="nome" placeholder="Digite o nome completo" required>
+
+    <label>COREN:</label>
+    <input type="text" name="coren" placeholder="Ex: 123456-SP" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" placeholder="(00) 00000-0000" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="exemplo@email.com" required>
+
+    <label>Turno:</label>
+    <select name="turno" required>
+      <option value="">Selecione um turno</option>
+      <option value="Manhã">Manhã</option>
+      <option value="Tarde">Tarde</option>
+      <option value="Noite">Noite</option>
+    </select>
+
+    <button type="submit" class="btn add">Cadastrar Enfermeiro</button>
+  </form>
+</div>
+
+<%- include('../rodape.ejs') %>
